@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {IMG} from "./images";
 
 const PHONE = "+201033600080";
@@ -135,6 +135,7 @@ const fmt = (n) => n.toLocaleString("en-US");
 export default function Page(){
   const [lang,setLang]=useState("ar");
   const t=T[lang];
+  useEffect(()=>{document.documentElement.lang=lang;document.documentElement.dir=t.dir;},[lang,t.dir]);
   const [filter,setFilter]=useState("all");
   const [fav,setFav]=useState([]);
   const [detail,setDetail]=useState(null);
